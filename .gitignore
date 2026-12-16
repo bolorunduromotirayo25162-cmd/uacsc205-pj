@@ -1,4 +1,5 @@
 firebase-debug.log
+.firebase/
 node_modules/
 .vscode/chrome-profile/
 .env
