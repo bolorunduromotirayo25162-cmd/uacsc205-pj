@@ -381,11 +381,15 @@ const readStorage = (key, fallback) => {
     return fallback;
   }
 };
-const localImageVersion = "20261216-2";
+const localImageVersion = "20261216-3";
 const refreshLocalImage = (image) => {
   if (!image || !image.includes("assets/food-images/")) return image || "";
   const [path] = image.split("?");
   return `${path}?v=${localImageVersion}`;
+};
+const currentImageForFood = (food) => {
+  const bundled = defaultFoods.find((item) => item.id === food?.id);
+  return refreshLocalImage(bundled?.image || food?.image || "");
 };
 // The menu and cart are local UI state; published menu data and submitted orders
 // are also synchronized with Firebase when the connection is available.
@@ -396,11 +400,11 @@ if (!Array.isArray(foods) || !foods.length) foods = defaultFoods;
 defaultFoods.forEach((item) => {
   const existing = foods.find((food) => food.id === item.id);
   if (!existing) foods.push(item);
-  else if (!existing.image) existing.image = item.image;
+  else existing.image = item.image || existing.image;
 });
 foods = foods.map((food) => ({
   ...food,
-  image: refreshLocalImage(food.image),
+  image: currentImageForFood(food),
 }));
 if (!Array.isArray(cart)) cart = [];
 if (!Array.isArray(orders)) orders = [];
@@ -599,7 +603,10 @@ async function loadSharedFoods() {
         return {
           ...fallback,
           ...published,
-          image: refreshLocalImage(published.image || fallback?.image || ""),
+          image: currentImageForFood({
+            ...published,
+            image: fallback?.image || published.image || "",
+          }),
         };
       });
       save();
