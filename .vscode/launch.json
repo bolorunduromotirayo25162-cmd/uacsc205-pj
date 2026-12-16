@@ -10,6 +10,8 @@
             "name": "Launch Chrome against localhost",
             "preLaunchTask": "Start Firebase hosting",
             "url": "http://localhost:8080/",
+            "runtimeExecutable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+            "userDataDir": "${workspaceFolder}\\.vscode\\chrome-profile",
             "webRoot": "${workspaceFolder}"
         }
     ]
