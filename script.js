@@ -381,6 +381,12 @@ const readStorage = (key, fallback) => {
     return fallback;
   }
 };
+const localImageVersion = "20261216-2";
+const refreshLocalImage = (image) => {
+  if (!image || !image.includes("assets/food-images/")) return image || "";
+  const [path] = image.split("?");
+  return `${path}?v=${localImageVersion}`;
+};
 // The menu and cart are local UI state; published menu data and submitted orders
 // are also synchronized with Firebase when the connection is available.
 let foods = readStorage("uaFoods", defaultFoods),
@@ -392,6 +398,10 @@ defaultFoods.forEach((item) => {
   if (!existing) foods.push(item);
   else if (!existing.image) existing.image = item.image;
 });
+foods = foods.map((food) => ({
+  ...food,
+  image: refreshLocalImage(food.image),
+}));
 if (!Array.isArray(cart)) cart = [];
 if (!Array.isArray(orders)) orders = [];
 cart = cart
@@ -586,7 +596,11 @@ async function loadSharedFoods() {
       foods = snapshot.docs.map((item) => {
         const published = { id: item.id, ...item.data() };
         const fallback = defaultFoods.find((food) => food.id === item.id);
-        return { ...fallback, ...published, image: published.image || fallback?.image || "" };
+        return {
+          ...fallback,
+          ...published,
+          image: refreshLocalImage(published.image || fallback?.image || ""),
+        };
       });
       save();
       renderCategories();
