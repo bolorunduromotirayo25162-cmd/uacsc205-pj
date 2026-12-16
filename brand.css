@@ -1,0 +1,602 @@
+/* Apply the supplied emblem consistently to public and admin brand marks. */
+.brand {
+  position: relative;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--green) url("./assets/uniabuja-logo.jpg") center / cover
+    no-repeat;
+  color: transparent;
+  overflow: hidden;
+}
+
+.brand-copy {
+  position: relative;
+  min-width: 0;
+}
+
+.brand-orbit {
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  width: 78px;
+  height: 78px;
+  pointer-events: none;
+  transform-origin: center;
+  animation: brand-orbit-spin 16s linear infinite;
+  will-change: transform;
+}
+
+.brand-orbit-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.brand-orbit-svg text {
+  fill: var(--green);
+  font-size: 7px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+@keyframes brand-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-orbit {
+    animation: none;
+  }
+}
+
+.site-footer .brand-mark {
+  background-color: var(--gold);
+}
+
+/* Keep the full layout inside the viewport on narrow devices. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 680px) {
+  .nav-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand-copy strong,
+  .brand-copy small {
+    white-space: nowrap;
+  }
+}
+
+/* The hero uses a branded CSS composition until approved photography is available. */
+.hero-visual,
+.offer-visual,
+.about-visual {
+  position: relative;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-visual {
+  height: 430px;
+  padding: 40px;
+  color: #f8f5ea;
+  background:
+    radial-gradient(circle at 25% 25%, #e7a83e55, transparent 28%),
+    linear-gradient(135deg, #0d4933, #071e16 75%);
+  border-radius: 28px 28px 28px 80px;
+  box-shadow: var(--shadow);
+  transform: rotate(2deg);
+}
+
+.hero-visual::before,
+.offer-visual::before,
+.about-visual::before {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid #e7a83e66;
+  border-radius: inherit;
+  content: "";
+}
+
+.hero-visual > *,
+.offer-visual > *,
+.about-visual > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-visual .visual-kicker {
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.18em;
+}
+
+.hero-visual > strong {
+  font-family: Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 0.95;
+}
+
+.hero-visual > small {
+  color: #d7ebdc;
+}
+
+.hero-visual .floating-card {
+  transform: rotate(-2deg);
+}
+
+.offer-visual {
+  min-height: 300px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 75% 25%, #e7a83e66, transparent 22%),
+    repeating-linear-gradient(135deg, #145d41 0 12px, #0e4f38 12px 24px);
+}
+
+.offer-visual > span {
+  color: #fff;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+}
+
+.offer-visual strong {
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+.about-visual {
+  min-height: 390px;
+  border-radius: 18px 80px 18px 18px;
+  background:
+    linear-gradient(#071e16cc, #071e16cc),
+    url("./assets/uniabuja-logo.jpg") center / 72% no-repeat,
+    #0d4933;
+}
+
+.about-visual > span {
+  padding: 16px;
+  color: var(--ink);
+  background: var(--gold);
+  border-radius: 9px;
+  font-weight: 800;
+}
+
+/* Menu tiles use category labels rather than broken or empty image elements. */
+.food-image-wrap {
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+  display: grid;
+  place-content: center;
+  background:
+    radial-gradient(circle at 30% 25%, #e7a83e66, transparent 18%),
+    repeating-linear-gradient(135deg, #eef4ed 0 10px, #e3ece3 10px 20px);
+}
+
+.food-image-wrap.has-image {
+  display: block;
+  background: #e3ece3;
+}
+
+.food-image-wrap.has-image::before {
+  display: none;
+}
+
+.food-image-wrap img {
+  width: 100%;
+  height: 180px;
+  display: block;
+  object-fit: cover;
+}
+
+.food-image-wrap::before {
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  content: attr(data-category);
+}
+
+.cart-line-media {
+  overflow: hidden;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 58px;
+  color: var(--green);
+  background: #e3ece3;
+  border-radius: 8px;
+}
+
+.cart-line-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.cart-line-media:has(img)::before {
+  display: none;
+}
+
+.cart-line-media::before {
+  font-size: 0.55rem;
+  font-weight: 850;
+  text-align: center;
+  content: attr(data-category);
+}
+
+/* Reference-inspired scroll reveal and small parallax motion. */
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease var(--motion-delay, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) var(--motion-delay, 0ms);
+}
+
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-visual {
+  transform: translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0)
+    rotate(2deg);
+  transition: transform 0.25s ease-out;
+}
+
+/* These classes are toggled by animation-upgrades.js during scrolling. */
+.site-header {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.site-header.nav-hidden {
+  transform: translateY(-100%);
+}
+
+.site-header.nav-scrolled {
+  box-shadow: 0 8px 28px #173b2b14;
+}
+
+.food-card,
+.category-button,
+.offer-banner {
+  will-change: transform;
+}
+
+@media (max-width: 680px) {
+  .hero-visual {
+    height: 300px;
+  }
+
+  .about-visual {
+    min-height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-visual {
+    transform: rotate(2deg);
+    transition: none;
+  }
+
+  .site-header {
+    transition: none;
+  }
+}
+
+/* Food showcase hero carousel. Images come from approved menu image URLs; the
+   category visual keeps the hero complete when no image has been uploaded. */
+.hero-showcase {
+  position: relative;
+  display: block;
+  min-height: 430px;
+  padding: 0;
+  overflow: hidden;
+  color: #fff;
+  background: #071e16;
+  border-radius: 28px 28px 28px 80px;
+  box-shadow: var(--shadow);
+  transform: translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0)
+    rotate(2deg);
+}
+
+.hero-showcase::before,
+.hero-showcase::after {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero-showcase::before {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid #e7a83e66;
+  border-radius: inherit;
+  content: "";
+}
+
+.hero-showcase > .visual-kicker,
+.hero-showcase > strong,
+.hero-showcase > small,
+.hero-showcase > .floating-card {
+  display: none;
+}
+
+.showcase-stage,
+.showcase-slide,
+.showcase-media,
+.showcase-media::after {
+  position: absolute;
+  inset: 0;
+}
+
+.showcase-slide {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: end;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s ease;
+}
+
+.showcase-slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.showcase-media {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 25% 25%, #e7a83e88, transparent 24%),
+    linear-gradient(135deg, #145d41, #071e16 72%);
+}
+
+.showcase-media::after {
+  background: linear-gradient(90deg, transparent 20%, #071e16e6 100%);
+  content: "";
+}
+
+.showcase-media.category-visual::before {
+  position: absolute;
+  inset: auto 14% 45%;
+  z-index: 1;
+  color: #f4c86d;
+  content: attr(data-category);
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 850;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.showcase-media.category-visual > span {
+  display: none;
+}
+
+.showcase-media.category-visual::after {
+  background:
+    radial-gradient(circle at 30% 42%, #f4c86d33, transparent 18%),
+    linear-gradient(90deg, #071e1644, #071e16e8);
+}
+
+.showcase-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: showcase-zoom 7s ease-in-out both;
+}
+
+.showcase-slide:not(.active) .showcase-media img {
+  animation: none;
+}
+
+@keyframes showcase-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.showcase-copy {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  max-width: 330px;
+  padding: 42px 42px 68px 0;
+  transform: translateY(18px);
+  opacity: 0;
+}
+
+.showcase-slide.active .showcase-copy {
+  animation: showcase-copy-in 0.7s 0.15s ease forwards;
+}
+
+@keyframes showcase-copy-in {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.showcase-kicker {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.showcase-copy h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.8rem);
+  letter-spacing: -0.04em;
+}
+
+.showcase-copy > p:not(.showcase-kicker) {
+  margin: 0;
+  color: #d7ebdc;
+}
+
+.showcase-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.showcase-meta > strong {
+  color: var(--gold);
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.showcase-order {
+  margin: 0;
+  padding: 11px 14px;
+  color: var(--green);
+  background: #fff;
+  font-size: 0.75rem;
+}
+
+.showcase-controls {
+  position: absolute;
+  right: 34px;
+  bottom: 23px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.showcase-arrow,
+.showcase-dot {
+  border: 1px solid #ffffff55;
+  color: #fff;
+  background: #071e1677;
+  cursor: pointer;
+}
+
+.showcase-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.showcase-arrow:hover,
+.showcase-arrow:focus-visible {
+  color: var(--green);
+  background: #fff;
+}
+
+.showcase-indicators {
+  display: flex;
+  gap: 6px;
+}
+
+.showcase-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+
+.showcase-dot.active {
+  width: 22px;
+  border-radius: 8px;
+  background: var(--gold);
+  opacity: 1;
+}
+
+@media (max-width: 680px) {
+  .hero-showcase {
+    min-height: 390px;
+    border-radius: 22px 22px 22px 58px;
+  }
+
+  .showcase-slide {
+    grid-template-columns: 1fr;
+    align-items: end;
+  }
+
+  .showcase-media::after {
+    background: linear-gradient(0deg, #071e16ee 8%, transparent 85%);
+  }
+
+  .showcase-copy {
+    max-width: none;
+    padding: 34px 24px 67px;
+  }
+
+  .showcase-copy h2 {
+    font-size: 2.35rem;
+  }
+
+  .showcase-controls {
+    right: 22px;
+    bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-slide,
+  .showcase-slide.active .showcase-copy,
+  .showcase-media img {
+    animation: none;
+    transition: none;
+  }
+
+  .showcase-slide.active .showcase-copy {
+    opacity: 1;
+    transform: none;
+  }
+}

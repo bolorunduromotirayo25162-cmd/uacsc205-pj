@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() {
+      return signedIn() && request.auth.token.email == 'bolorunduromotirayo25162@gmail.com';
+    }
+    function validOrder(data) {
+      return data.keys().hasOnly(['reference', 'name', 'phone', 'fulfilment', 'location', 'total', 'items', 'status', 'createdAt', 'updatedAt', 'ownerUid'])
+        && data.reference is string && data.reference.size() >= 5 && data.reference.size() <= 30
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30
+        && data.fulfilment is string && data.fulfilment.size() <= 40
+        && data.location is string && data.location.size() <= 300
+        && data.total is number && data.total >= 0 && data.total <= 10000000
+        && data.items is list && data.items.size() > 0 && data.items.size() <= 30
+        && data.status in ['Order Received', 'Order Confirmed', 'Preparing Your Meal', 'Ready for Pickup', 'Completed']
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp)
+        && (!('ownerUid' in data) || data.ownerUid == null || data.ownerUid is string);
+    }
+    function validProfile(data) {
+      return data.keys().hasOnly(['email', 'displayName', 'lastSeenAt', 'createdAt'])
+        && data.email is string && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() <= 100
+        && data.lastSeenAt is timestamp && data.createdAt is timestamp;
+    }
+    function validTracking(data) {
+      return data.keys().hasOnly(['reference', 'status', 'createdAt', 'updatedAt'])
+        && data.reference is string && data.reference.size() >= 5 && data.reference.size() <= 30
+        && data.status in ['Order Received', 'Order Confirmed', 'Preparing Your Meal', 'Ready for Pickup', 'Completed']
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+    function validVisit(data) {
+      return data.keys().hasOnly(['visitorId', 'userUid', 'userEmail', 'path', 'title', 'referrer', 'device', 'createdAt'])
+        && data.visitorId is string && data.visitorId.size() >= 8 && data.visitorId.size() <= 120
+        && (data.userUid == null || (signedIn() && data.userUid == request.auth.uid))
+        && (data.userEmail == null || (signedIn() && data.userEmail == request.auth.token.email))
+        && data.path is string && data.path.size() <= 200
+        && data.title is string && data.title.size() <= 120
+        && data.referrer is string && data.referrer.size() <= 300
+        && data.device is string && data.device.size() <= 200
+        && data.createdAt is timestamp;
+    }
+    match /orders/{orderId} {
+      allow create: if validOrder(request.resource.data)
+        && (!('ownerUid' in request.resource.data) || request.resource.data.ownerUid == null || (signedIn() && request.resource.data.ownerUid == request.auth.uid));
+      allow read: if admin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow update: if admin() && validOrder(request.resource.data) && request.resource.data.createdAt == resource.data.createdAt && request.resource.data.reference == resource.data.reference;
+      allow delete: if admin();
+    }
+    match /orderTracking/{trackingId} {
+      // Only status/reference/timestamps are stored here, so customers can track an order without seeing private order details.
+      allow read: if true;
+      allow create: if trackingId == request.resource.data.reference && validTracking(request.resource.data);
+      allow update: if admin() && request.resource.data.reference == resource.data.reference && validTracking(request.resource.data);
+      allow delete: if admin();
+    }
+    match /siteVisits/{visitId} {
+      allow create: if validVisit(request.resource.data);
+      allow read: if admin();
+      allow update, delete: if admin();
+    }
+    match /userProfiles/{userId} {
+      allow create, update: if signedIn() && request.auth.uid == userId && validProfile(request.resource.data) && request.resource.data.email == request.auth.token.email;
+      allow read: if admin() || (signedIn() && request.auth.uid == userId);
+      allow delete: if admin() || (signedIn() && request.auth.uid == userId);
+    }
+    // Published menu items are public to customers but writable only by the
+    // authenticated restaurant administrator.
+    match /foods/{foodId} {
+      allow read: if true;
+      allow create, update, delete: if admin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

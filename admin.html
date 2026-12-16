@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restaurant Admin | University of Abuja Restaurant</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="brand.css" />
+    <style>
+      .admin-page .brand-mark {
+        background-image: url("assets/uniabuja-logo.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+    </style>
+  </head>
+  <body class="admin-page">
+    <!-- This page is reached through the /admin Firebase Hosting rewrite. -->
+    <a class="skip-link" href="#admin-main">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="/"
+          ><span class="brand-mark" aria-hidden="true"></span
+          ><span class="brand-orbit" aria-hidden="true"
+            ><svg class="brand-orbit-svg" viewBox="0 0 100 100" role="presentation">
+              <defs>
+                <path id="brand-orbit-admin-path" d="M 50,50 m -34,0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0" />
+              </defs>
+              <text><textPath href="#brand-orbit-admin-path">FRESHLY PREPARED MEALS •</textPath></text>
+            </svg></span
+          ><span class="brand-copy"
+            ><strong>UniAbuja</strong><small>Restaurant admin</small></span
+          ></a
+        ><button class="button ghost" id="sign-out" type="button" hidden>
+          Sign out
+        </button>
+      </div>
+    </header>
+    <main id="admin-main" class="section">
+      <!-- Login stays visible until Firebase confirms the authorized email. -->
+      <section id="login-view" class="section-heading">
+        <p class="eyebrow">Private access</p>
+        <h1>Restaurant <em>admin.</em></h1>
+        <p>
+          Sign in with an authorized administrator account to manage the
+          published menu, incoming orders, and restaurant operations.
+        </p>
+        <form id="admin-login" class="checkout-form" autocomplete="on">
+          <label
+            >Email address<input
+              id="admin-email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              required /></label
+          ><label
+            >Password<input
+              id="admin-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required /></label
+          ><button class="button primary" type="submit">Sign in</button
+          ><button id="forgot-password" class="text-button" type="button">
+            Forgot password?
+          </button>
+          <p id="login-error" class="fine-print" role="alert"></p>
+        </form>
+      </section>
+      <!-- Authenticated dashboard; admin.js fills the selected tab panel. -->
+      <section id="admin-view" hidden>
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">Authenticated workspace</p>
+            <h1>Restaurant <em>dashboard.</em></h1>
+          </div>
+          <p>
+            Orders, tracking, visitor activity, and customer profiles are stored
+            securely in Firebase.
+          </p>
+        </div>
+        <div class="dashboard-tabs">
+          <button class="tab-button active" data-tab="overview">Overview</button
+          ><button class="tab-button" data-tab="visitors">Visitors</button
+          ><button class="tab-button" data-tab="foods">Manage food</button
+          ><button class="tab-button" data-tab="orders">Manage orders</button
+          ><button class="tab-button" data-tab="users">
+            Customer accounts
+          </button>
+        </div>
+        <div class="dashboard-panel" id="dashboard-panel"></div>
+      </section>
+    </main>
+    <script type="module" src="admin.js?v=2"></script>
+    <script type="module" src="admin-media.js"></script>
+  </body>
+</html>

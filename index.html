@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Order freshly prepared Nigerian meals from University of Abuja Restaurant."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="University of Abuja Restaurant" />
+    <meta
+      property="og:description"
+      content="Fresh meals, easy ordering and campus dining at the University of Abuja Restaurant."
+    />
+    <meta property="og:url" content="https://uniabuja-restaurant.web.app/" />
+    <meta
+      property="og:image"
+      content="https://uniabuja-restaurant.web.app/assets/uniabuja-logo.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="University of Abuja Royal Restaurant emblem"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="University of Abuja Restaurant" />
+    <meta
+      name="twitter:description"
+      content="Fresh meals, easy ordering and campus dining at the University of Abuja Restaurant."
+    />
+    <meta
+      name="twitter:image"
+      content="https://uniabuja-restaurant.web.app/assets/uniabuja-logo.jpg"
+    />
+    <title>UniAbuja Restaurant | Good Food. Great Taste.</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="brand.css" />
+    <script src="script.js?v=5" type="module"></script>
+    <script src="semantic-upgrades.js?v=3" defer></script>
+    <script src="site-upgrades.js?v=2" defer></script>
+    <script src="animation-upgrades.js?v=1" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <!-- Sticky public header: brand, mobile menu toggle, section links, theme, and cart. -->
+    <header class="site-header" id="top">
+      <div class="nav-wrap">
+        <a class="brand" href="#top"
+          ><span class="brand-mark" aria-hidden="true"></span
+          ><span class="brand-orbit" aria-hidden="true"
+            ><svg class="brand-orbit-svg" viewBox="0 0 100 100" role="presentation">
+              <defs>
+                <path id="brand-orbit-header-path" d="M 50,50 m -34,0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0" />
+              </defs>
+              <text><textPath href="#brand-orbit-header-path">FRESHLY PREPARED MEALS •</textPath></text>
+            </svg></span
+          ><span class="brand-copy"><strong>UniAbuja</strong><small>Restaurant</small></span></a
+        >
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a href="#home">Home</a><a href="#menu">Menu</a
+          ><a href="#popular">Popular</a><a href="#offers">Offers</a
+          ><a href="#about">About</a><a href="#contact">Contact</a
+          ><button
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle dark mode"
+          >
+            ◐</button
+          ><button
+            class="cart-button"
+            id="open-cart"
+            aria-label="Open shopping cart"
+          >
+            🛒 <span id="cart-count">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content">
+      <!-- Hero: the first customer call to action and the food showcase carousel. -->
+      <section class="hero" id="home">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> Campus dining, made easy</p>
+            <h1>Delicious meals,<br /><em>just a few clicks</em> away.</h1>
+            <p>
+              Enjoy freshly prepared meals at affordable prices. Explore our
+              menu, place your order and enjoy convenient dining at the
+              University of Abuja.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#menu">Explore menu <b>→</b></a
+              ><button class="button ghost" id="hero-order">
+                Order now <b>↗</b>
+              </button>
+            </div>
+            <div class="hero-note">
+              <span>✓</span> Fresh campus meals, prepared daily
+            </div>
+          </div>
+          <div
+            class="hero-image hero-visual hero-showcase"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Featured meals"
+          >
+            <!-- Slides are rendered from the published menu by script.js. -->
+            <div class="showcase-stage" id="showcase-stage" aria-live="polite">
+              <noscript
+                >Please enable JavaScript to browse featured meals.</noscript
+              >
+            </div>
+            <div class="showcase-controls">
+              <button
+                class="showcase-arrow"
+                id="showcase-previous"
+                type="button"
+                aria-label="Previous featured meal"
+              >
+                &lt;
+              </button>
+              <div
+                class="showcase-indicators"
+                id="showcase-indicators"
+                role="tablist"
+                aria-label="Choose featured meal"
+              ></div>
+              <button
+                class="showcase-arrow"
+                id="showcase-next"
+                type="button"
+                aria-label="Next featured meal"
+              >
+                &gt;
+              </button>
+            </div>
+            <span class="visual-kicker">UNIABUJA RESTAURANT</span>
+            <strong>Eat well.<br />Study well.</strong>
+            <small>Fresh Nigerian favourites for campus life</small>
+            <div class="floating-card">
+              <span>✦</span>
+              <div>
+                <strong>Freshly prepared</strong
+                ><small>Made for campus life</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="trust-strip">
+        <div><strong>Fresh meals</strong><span>prepared daily</span></div>
+        <div>
+          <strong>Student-friendly</strong><span>fair campus pricing</span>
+        </div>
+        <div>
+          <strong>Easy ordering</strong><span>pickup or campus delivery</span>
+        </div>
+        <div><strong>Local favourites</strong><span>Nigerian dishes</span></div>
+      </section>
+      <!-- Category shortcuts are populated by script.js. -->
+      <section class="section" id="categories">
+        <div class="section-heading centered">
+          <p class="eyebrow">What are you craving?</p>
+          <h2>Find your <em>favourite.</em></h2>
+          <p>
+            From classic Nigerian dishes to quick campus bites, there is
+            something for every mood.
+          </p>
+        </div>
+        <div class="category-row" id="category-row"></div>
+      </section>
+      <!-- Featured meals are selected from items marked popular in the catalog. -->
+      <section class="section soft-bg" id="popular">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">Made for campus life</p>
+            <h2>Popular <em>right now.</em></h2>
+          </div>
+          <a class="text-link" href="#menu">See full menu →</a>
+        </div>
+        <div class="food-grid compact" id="popular-grid"></div>
+      </section>
+      <!-- Offer block keeps its visual composition while leaving media upload-ready. -->
+      <section class="section" id="offers">
+        <div class="offer-banner">
+          <div>
+            <p class="eyebrow">Student favourites</p>
+            <h2>Good food should<br /><em>fit your day.</em></h2>
+            <p>Build a satisfying meal around the dishes students love most.</p>
+            <a class="button light" href="#menu">Browse packages →</a>
+          </div>
+          <div
+            class="offer-food offer-visual"
+            role="img"
+            aria-label="Student favourites prepared at the restaurant"
+          >
+            <span>STUDENT FAVOURITES<br /><strong>PREPARED DAILY</strong></span>
+          </div>
+        </div>
+      </section>
+      <!-- Searchable, sortable menu grid with cart actions. -->
+      <section class="section soft-bg" id="menu">
+        <div class="section-heading split menu-heading">
+          <div>
+            <p class="eyebrow">The full menu</p>
+            <h2>Choose your <em>meal.</em></h2>
+          </div>
+          <p>
+            Browse Nigerian classics, quick bites, breakfast plates, and
+            refreshing drinks. Availability is updated by the restaurant team.
+          </p>
+        </div>
+        <div class="menu-tools">
+          <label class="search-box"
+            >⌕<span class="sr-only">Search menu</span
+            ><input
+              id="menu-search"
+              type="search"
+              placeholder="Search meals..."
+          /></label>
+          <div
+            class="filter-row"
+            id="filter-row"
+            role="group"
+            aria-label="Filter menu by category"
+          ></div>
+          <select id="sort-menu" aria-label="Sort menu">
+            <option value="default">Sort menu</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+        <div class="food-grid" id="menu-grid"></div>
+        <p class="empty-message" id="menu-empty" hidden>
+          No meals match that search. Try another dish or category.
+        </p>
+      </section>
+      <!-- Accessible cart drawer and overlay. -->
+      <aside
+        class="cart-drawer"
+        id="cart-drawer"
+        aria-label="Shopping cart"
+        aria-hidden="true"
+      >
+        <div class="drawer-head">
+          <div>
+            <p class="eyebrow">Your order</p>
+            <h2>Shopping cart</h2>
+          </div>
+          <button
+            class="close-button"
+            id="close-cart"
+            aria-label="Close shopping cart"
+          >
+            ×
+          </button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-bottom">
+          <div class="total-row">
+            <span>Subtotal</span><strong id="cart-total">₦0</strong>
+          </div>
+          <p class="fine-print">
+            Your secure order hand-off is completed through WhatsApp.
+          </p>
+          <button class="button primary full" id="checkout-button">
+            Continue to checkout →</button
+          ><button class="text-button full" id="clear-cart">Clear cart</button>
+        </div>
+      </aside>
+      <div class="drawer-overlay" id="drawer-overlay"></div>
+      <!-- Checkout validates customer details, saves the order, and opens WhatsApp. -->
+      <section class="section checkout-section" id="checkout">
+        <div class="section-heading">
+          <p class="eyebrow">Secure order hand-off</p>
+          <h2>Almost <em>there.</em></h2>
+          <p>
+            Submit your details, choose pickup or campus delivery, and confirm
+            the order with the restaurant team on WhatsApp.
+          </p>
+        </div>
+        <div class="checkout-grid">
+          <form class="checkout-form" id="checkout-form">
+            <div class="form-grid">
+              <label
+                >Full name<input
+                  required
+                  id="customer-name"
+                  name="name"
+                  placeholder="Your name" /></label
+              ><label
+                >Phone number<input
+                  required
+                  id="customer-phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="080 0000 0000" /></label
+              ><label class="wide"
+                >Email <small>(optional)</small
+                ><input
+                  id="customer-email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com" /></label
+              ><label class="wide"
+                >Student or staff ID <small>(optional)</small
+                ><input
+                  id="customer-id"
+                  name="identity"
+                  placeholder="e.g. UNI/23/0000"
+              /></label>
+            </div>
+            <fieldset>
+              <legend>How would you like to receive it?</legend>
+              <label class="choice"
+                ><input type="radio" name="fulfilment" value="Pickup" checked />
+                <span
+                  ><strong>Restaurant pickup</strong
+                  ><small>Collect from the restaurant</small></span
+                ></label
+              ><label class="choice"
+                ><input
+                  type="radio"
+                  name="fulfilment"
+                  value="Campus delivery"
+                />
+                <span
+                  ><strong>Campus delivery</strong
+                  ><small>Only where delivery is supported</small></span
+                ></label
+              >
+            </fieldset>
+            <label id="location-label" class="wide hidden"
+              >Delivery location<input
+                id="delivery-location"
+                placeholder="Campus location" /></label
+            ><button class="button primary" type="submit">
+              Send order to WhatsApp <span>→</span>
+            </button>
+          </form>
+          <div class="summary-card">
+            <p class="eyebrow">Order summary</p>
+            <div id="checkout-summary"></div>
+            <div class="summary-total">
+              <span>Total</span><strong id="checkout-total">₦0</strong>
+            </div>
+          </div>
+        </div>
+        <div class="order-success" id="order-success" hidden></div>
+      </section>
+      <!-- Customers can look up a Firebase or local order reference. -->
+      <section class="section soft-bg" id="tracking">
+        <div class="tracking-box">
+          <div>
+            <p class="eyebrow">Order tracking</p>
+            <h2>Where’s my <em>order?</em></h2>
+            <p>Enter your order reference to view its current status.</p>
+            <form class="track-form" id="track-form">
+              <input
+                id="track-reference"
+                required
+                placeholder="e.g. UA-123456"
+                aria-label="Order reference"
+              /><button class="button primary" type="submit">
+                Track order
+              </button>
+            </form>
+          </div>
+          <div id="tracking-result" class="tracking-result">
+            <span class="track-icon">⌁</span>
+            <h3>Your order journey</h3>
+            <p>Your status will appear here after you place an order.</p>
+          </div>
+        </div>
+      </section>
+      <!-- Restaurant information and contact form. -->
+      <section class="section about-grid" id="about">
+        <div
+          class="about-image about-visual"
+          role="img"
+          aria-label="University of Abuja Restaurant brand visual"
+        >
+          <span>GOOD FOOD.<br /><strong>GREAT COMMUNITY.</strong></span>
+        </div>
+        <div>
+          <p class="eyebrow">About the restaurant</p>
+          <h2>Serving the university community with <em>great food.</em></h2>
+          <p>
+            University of Abuja Restaurant is designed to provide convenient and
+            enjoyable dining experiences for the university community. Our goal
+            is to make delicious meals accessible to students, lecturers, staff
+            and visitors through a simple ordering experience.
+          </p>
+          <div class="about-points">
+            <span>✓ Fresh, satisfying meals</span
+            ><span>✓ Simple campus ordering</span
+            ><span>✓ Clear, accessible ordering</span>
+          </div>
+        </div>
+      </section>
+      <section class="section contact-section soft-bg" id="contact">
+        <div class="section-heading">
+          <p class="eyebrow">Get in touch</p>
+          <h2>We’re here to <em>help.</em></h2>
+          <p>
+            Reach the restaurant team for menu availability, pickup guidance,
+            and campus delivery support.
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-details">
+            <div>
+              <span>☎</span><strong>Phone</strong>
+              <p><a href="tel:+2348164461093">+234 816 446 1093</a></p>
+            </div>
+            <div>
+              <span>✉</span><strong>Email</strong>
+              <p>Call or WhatsApp for assistance</p>
+            </div>
+            <div>
+              <span>⌖</span><strong>Location</strong>
+              <p>University of Abuja campus, FCT</p>
+            </div>
+            <div>
+              <span>◷</span><strong>Hours</strong>
+              <p>Monday–Saturday · 8:00am–8:00pm</p>
+            </div>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <label>Full name<input required placeholder="Your name" /></label
+            ><label
+              >Email<input
+                required
+                type="email"
+                placeholder="you@example.com" /></label
+            ><label>Phone<input placeholder="080 0000 0000" /></label
+            ><label
+              >Message<textarea
+                required
+                rows="4"
+                placeholder="How can we help?"
+              ></textarea></label
+            ><button class="button primary" type="submit">
+              Send message →
+            </button>
+          </form>
+        </div>
+      </section>
+      <!-- Customer account controls and Firebase profile synchronization. -->
+      <section class="section" id="account">
+        <div class="section-heading">
+          <p class="eyebrow">Customer account</p>
+          <h2>Stay <em>connected.</em></h2>
+          <p>
+            Create an account to keep your customer details ready for future
+            orders and make restaurant support easier.
+          </p>
+        </div>
+        <form class="checkout-form account-form" id="account-form">
+          <label
+            >Email address<input
+              id="account-email"
+              type="email"
+              required /></label
+          ><label
+            >Password<input
+              id="account-password"
+              type="password"
+              minlength="6"
+              required
+          /></label>
+          <div>
+            <button class="button primary" id="account-sign-in" type="submit">
+              Sign in</button
+            ><button class="text-button" id="account-sign-up" type="button">
+              Create account</button
+            ><button
+              class="text-button"
+              id="account-sign-out"
+              type="button"
+              hidden
+            >
+              Sign out
+            </button>
+          </div>
+          <p class="fine-print" id="account-message" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top"
+            ><span class="brand-mark">UA</span
+            ><span class="brand-orbit" aria-hidden="true"
+              ><svg class="brand-orbit-svg" viewBox="0 0 100 100" role="presentation">
+                <defs>
+                  <path id="brand-orbit-footer-path" d="M 50,50 m -34,0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0" />
+                </defs>
+                <text><textPath href="#brand-orbit-footer-path">FRESHLY PREPARED MEALS •</textPath></text>
+              </svg></span
+            ><span class="brand-copy"><strong>UniAbuja</strong><small>Restaurant</small></span></a
+          >
+          <p>Good Food. Great Taste. Right on Campus.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="#menu">Menu</a><a href="#offers">Offers</a
+          ><a href="#tracking">Track order</a>
+        </div>
+        <div>
+          <h3>Categories</h3>
+          <a href="#menu">Rice & pasta</a><a href="#menu">Soups & swallow</a
+          ><a href="#menu">Fast food</a><a href="#menu">Drinks</a>
+        </div>
+        <div>
+          <h3>Information</h3>
+          <p>Fresh Nigerian meals and friendly campus service, every day.</p>
+          <a href="#contact">Contact us →</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 University of Abuja Restaurant.</span
+        ><a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
