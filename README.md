@@ -14,16 +14,16 @@ A client’s page uses only `div` elements for the header, menu, content, and fo
 - Use `<aside>` for supporting content such as a shopping cart or related information.
 - Use `<footer>` for footer content and secondary links.
 
-## Landmarks a screen reader user would hear
+## Semantic HTML landmarks and screen reader announcements
 
-A screen reader user can move through the page by landmark and hear:
+| Landmark name | Semantic HTML element | Example screen reader announcement |
+| --- | --- | --- |
+| Banner | `<header>` | “Banner. UniAbuja Restaurant. Campus dining, made easy.” |
+| Navigation | `<nav aria-label="Main navigation">` | “Main navigation. Home, link. Menu, link. Popular, link. Offers, link.” |
+| Main content | `<main>` | “Main landmark. Delicious meals, just a few clicks away.” |
+| Content section | `<section>` | “Featured meals, region. Jollof Rice, heading level 2.” |
+| Menu item | `<article>` | “Jollof Rice, article. Rice and Pasta. One thousand eight hundred naira. Add to cart, button.” |
+| Complementary content | `<aside aria-label="Shopping cart">` | “Shopping cart, complementary landmark. Your order. Jollof Rice, quantity 1.” |
+| Content information | `<footer>` | “Content information. UniAbuja Restaurant. Menu, link. Offers, link. Contact us, link.” |
 
-1. **Banner** — the page header and site identity.
-2. **Navigation** — the main menu links.
-3. **Main** — the primary page content.
-4. **Sections** — separately named content areas, such as featured meals, the menu, checkout, and contact information.
-5. **Articles** — individual menu items or other self-contained content.
-6. **Complementary** — supporting content such as the shopping cart.
-7. **Content information** — the footer and its links.
-
-This semantic structure replaces anonymous layout containers with landmarks that communicate the page’s purpose and hierarchy to screen reader users.
+The `<section>` and `<article>` elements may appear more than once. A screen reader user can navigate between these landmarks to understand the page structure without moving through anonymous layout containers.
